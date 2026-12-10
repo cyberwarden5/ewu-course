@@ -34,7 +34,7 @@ function getCorsHeaders(request) {
     return {
         'Access-Control-Allow-Origin': allowedOrigin,
         'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, X-Requested-With, Cookie, Authorization, x-session-id',
+        'Access-Control-Allow-Headers': 'Content-Type, X-Requested-With, Cookie, Authorization, x-session-id, x-student-id, x-user-id, If-None-Match',
         'Access-Control-Allow-Credentials': 'true',
         'Access-Control-Max-Age': '86400'
     };

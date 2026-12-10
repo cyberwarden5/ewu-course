@@ -154,6 +154,11 @@
             // Fetch with credentials to ensure session cookies are sent, then display as blob object URL
             fetch(photoUrl, { credentials: 'include' })
                 .then(res => {
+                    if (res.status === 404) {
+                        const err = new Error('Photo not found');
+                        err.notFound = true;
+                        throw err;
+                    }
                     if (!res.ok) throw new Error('Photo fetch failed');
                     return res.blob();
                 })
@@ -167,7 +172,12 @@
                         throw new Error('Not an image blob');
                     }
                 })
-                .catch(() => {
+                .catch((err) => {
+                    if (err && err.notFound) {
+                        photoEl.classList.add('hidden');
+                        if (avatarFallback) avatarFallback.classList.remove('hidden');
+                        return;
+                    }
                     // Fallback to direct img src with crossOrigin
                     photoEl.crossOrigin = 'use-credentials';
                     photoEl.src = photoUrl;

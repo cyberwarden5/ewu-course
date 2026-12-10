@@ -74,8 +74,9 @@
             }
 
             if (res.ok) {
-                const list = await res.json();
-                if (Array.isArray(list) && list.length > 0) {
+                const payload = await res.json();
+                const list = Array.isArray(payload) ? payload : (payload && Array.isArray(payload.semesters) ? payload.semesters : []);
+                if (list.length > 0) {
                     availableSemesters = list;
                 }
             }

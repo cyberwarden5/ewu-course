@@ -125,7 +125,7 @@ function getCorsHeaders(request) {
     headers['Access-Control-Allow-Origin'] = origin;
     headers['Access-Control-Allow-Credentials'] = 'true';
     headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS';
-    headers['Access-Control-Allow-Headers'] = 'Content-Type, Cookie, Authorization, X-Requested-With, x-session-id';
+    headers['Access-Control-Allow-Headers'] = 'Content-Type, Cookie, Authorization, X-Requested-With, x-session-id, x-student-id, x-user-id, If-None-Match';
     headers['Access-Control-Max-Age'] = '86400';
   }
 
